@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f4">
+  <title>Change — Convertisseur de devises</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="test.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Change, accueil"><span class="brand-mark" aria-hidden="true">↗</span><span>change<span class="brand-dot">.</span></span></a>
+      <span class="live-label"><span class="live-dot"></span> Taux de référence</span>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+      <div class="eyebrow"><span class="eyebrow-line"></span> LE CHANGE, EN PLUS SIMPLE</div>
+      <h1 id="page-title">Les devises<br><span>sans détour.</span></h1>
+      <p class="intro">Convertissez vos montants au taux du jour.<br class="desktop-break"> Simple, rapide, sans frais cachés.</p>
+    </section>
+
+    <section class="converter-card" aria-label="Convertisseur de devises">
+      <div class="card-heading">
+        <div><span class="card-kicker">CONVERTISSEUR</span><h2>Faire une conversion</h2></div>
+        <span class="sparkle" aria-hidden="true">✳</span>
+      </div>
+
+      <div class="field-label-row"><label for="amount">Vous envoyez</label><span id="from-code-label">EUR</span></div>
+      <div class="currency-field" id="from-field">
+        <span class="currency-symbol" id="from-symbol">€</span>
+        <input id="amount" type="number" min="0" step="any" value="100" inputmode="decimal" aria-label="Montant à convertir">
+        <div class="select-wrap"><span class="flag" id="from-flag" aria-hidden="true">🇪🇺</span><select id="from-currency" aria-label="Devise de départ"></select><span class="chevron" aria-hidden="true">⌄</span></div>
+      </div>
+
+      <div class="swap-row"><span class="rule"></span><button class="swap-button" id="swap" type="button" aria-label="Inverser les devises" title="Inverser les devises">↕</button><span class="rule"></span></div>
+
+      <div class="field-label-row"><label for="result">Vous recevez</label><span id="to-code-label">USD</span></div>
+      <div class="currency-field result-field" id="to-field">
+        <span class="currency-symbol" id="to-symbol">$</span>
+        <output id="result" aria-live="polite">—</output>
+        <div class="select-wrap"><span class="flag" id="to-flag" aria-hidden="true">🇺🇸</span><select id="to-currency" aria-label="Devise d’arrivée"></select><span class="chevron" aria-hidden="true">⌄</span></div>
+      </div>
+
+      <div class="rate-note"><span class="rate-icon" aria-hidden="true">↗</span><span id="rate-text">Récupération du taux…</span></div>
+      <button class="convert-button" id="convert" type="button"><span>Convertir maintenant</span><span aria-hidden="true">→</span></button>
+      <p class="disclaimer" id="status" role="status">Les taux sont fournis à titre indicatif.</p>
+    </section>
+
+    <section class="chart-card" aria-labelledby="chart-title">
+      <div class="chart-header">
+        <div>
+          <span class="card-kicker">ÉVOLUTION DU MARCHÉ</span>
+          <h2 id="chart-title">Historique des cours</h2>
+        </div>
+        <div class="chart-pair" id="chart-pair">EUR / USD</div>
+      </div>
+      <div class="chart-summary">
+        <strong id="chart-current">—</strong>
+        <span id="chart-change">Chargement de l’historique…</span>
+      </div>
+      <div class="chart-controls" role="group" aria-label="Période du graphique">
+        <button type="button" class="range-button" data-range="7">1S</button>
+        <button type="button" class="range-button active" data-range="30">1M</button>
+        <button type="button" class="range-button" data-range="90">3M</button>
+        <button type="button" class="range-button" data-range="365">1A</button>
+      </div>
+      <div class="chart-wrap">
+        <svg id="history-chart" viewBox="0 0 720 250" role="img" aria-label="Courbe historique du taux de change"></svg>
+        <div class="chart-tooltip" id="chart-tooltip" hidden></div>
+      </div>
+      <div class="chart-axis"><span id="chart-start-date">—</span><span id="chart-end-date">—</span></div>
+      <p class="chart-footnote" id="chart-status">Chargement des cours historiques…</p>
+    </section>
+
+    <footer class="footer"><span>FAIT POUR VOYAGER L’ESPRIT LÉGER</span><span class="footer-star" aria-hidden="true">✳</span><span>© CHANGE 2026</span></footer>
+  </main>
+</body>
+</html>
